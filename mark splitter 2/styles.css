@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+  padding: 0%;
+  margin: 0%;
+  position: relative;
+  flex: auto;
+}
+
+body {
+  margin: 0;
+  font-family: 'Fira Code', monospace;
+  background-color: #121212;
+  color: #e0e0e0;
+  padding: 2rem;
+}
+
+.main-card {
+  background-color: #1e1e2f;
+  padding: 2rem;
+  max-width: 960px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  color: #00eaff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media(min-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #ccc;
+}
+
+.tooltip {
+  font-size: 0.9rem;
+  margin-left: 0.3rem;
+  cursor: pointer;
+}
+
+select, input[type="file"], button {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2d2d3f;
+  color: #fff;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+select:focus, input:focus, button:focus {
+  outline: 2px solid #00eaff;
+}
+
+.drop-zone {
+  border: 2px dashed #00eaff;
+  text-align: center;
+  background: #2b2b3c;
+  padding: 2rem;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.drop-zone:hover {
+  background: #34344a;
+}
+
+.download-btn {
+  width: 100%;
+  background-color: #007bff;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.download-btn:hover {
+  background-color: #0056b3;
+}
+
+.status-text {
+  margin-top: 10px;
+  color: #00ff99;
+  text-align: center;
+  font-size: 1rem;
+}
+
+#preview-section {
+  margin-top: 2rem;
+  display: none;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background-color: #111;
+}
+
+.table-container th, .table-container td {
+  border: 1px solid #444;
+  padding: 10px;
+  text-align: center;
+  color: #ccc;
+}
+
+.table-container th {
+  background-color: #333;
+  color: #00eaff;
+}
+
+/* Light mode */
+body.light-mode {
+  background-color: #f4f4f4;
+  color: #111;
+}
+
+body.light-mode .main-card {
+  background-color: #ffffff;
+  color: #111;
+}
+
+body.light-mode .drop-zone {
+  background-color: #f0f0f0;
+  border-color: #007bff;
+  color: #333;
+}
+
+body.light-mode .drop-zone:hover {
+  background-color: #e6e6e6;
+}
+
+body.light-mode select,
+body.light-mode input[type="file"],
+body.light-mode button {
+  background-color: #ffffff;
+  color: #111;
+  border: 1px solid #ccc;
+}
+
+body.light-mode .table-container table {
+  background-color: #fff;
+  color: #222;
+}
+
+body.light-mode .table-container th {
+  background-color: #007bff;
+  color: #fff;
+}
+
+body.light-mode .table-container td {
+  border: 1px solid #ccc;
+}
+
+/* Toggle switch */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #888;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #00eaff;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.toggle-label {
+  margin-left: 10px;
+  font-size: 1.2rem;
+}
+
+/* Branding */
+.brand {
+  color: #00eaff;
+  font-weight: bold;
+  font-size: 1.8rem;
+}
+
+.sub {
+  font-size: 1rem;
+  color: #aaa;
+  font-weight: normal;
+  margin-left: 0.5rem;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: #bbb;
+  margin-top: 0.2rem;
+}
